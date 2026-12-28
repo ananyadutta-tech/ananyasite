@@ -210,6 +210,18 @@ export function Achievements() {
                 </span>
                 <h3 className="mt-6 font-display text-2xl tracking-wide uppercase">{event.name}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{event.note}</p>
+                {event.details.length > 0 ? (
+                  <dl className="mt-5 space-y-3 text-sm">
+                    {event.details.map((detail) => (
+                      <div key={detail.label}>
+                        <dt className="text-xs font-semibold tracking-[0.16em] text-muted-foreground uppercase">
+                          {detail.label}
+                        </dt>
+                        <dd className="mt-1">{detail.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : null}
                 {event.project ? (
                   <div className="mt-5 rounded-xl border border-primary/40 bg-primary/10 p-4">
                     <p className="text-xs font-semibold tracking-[0.16em] text-brand-cyan uppercase">

@@ -125,6 +125,34 @@ export const PROJECTS: {
   highlights: string[];
 }[] = [
   {
+    art: "memory",
+    name: "MemoryVault AI",
+    category: "AI-Powered Memory Care Platform",
+    description: [
+      "MemoryVault AI is an AI-powered memory care platform designed to help individuals preserve, organize, and reconnect with personal memories.",
+      "The platform provides an intelligent digital memory vault with AI-powered memory conversations, a Family Memory Vault, medicine and appointment reminders, and a caregiver dashboard.",
+      "Its goal is to combine artificial intelligence with personalized memory management to support individuals experiencing memory difficulties and strengthen family connections.",
+    ],
+    highlights: [
+      "AI Memory Chat",
+      "Family Memory Vault",
+      "Medicine & Appointment Reminders",
+      "Caregiver Dashboard",
+      "AI-Powered Memory Management",
+    ],
+  },
+  {
+    art: "crop",
+    name: "CropDoc AI",
+    category: "Artificial Intelligence | Edge AI | Computer Vision",
+    description: [
+      "CropDoc AI is an AI-powered smart agriculture solution designed to detect potato leaf diseases using computer vision and Edge AI technology.",
+      "The system uses MobileNetV2 to identify Early Blight, Late Blight, healthy leaves, and uncertain predictions. Integrated with Arduino UNO Q, it combines machine learning and embedded hardware to provide real-time disease classification with physical feedback through RGB LED indicators.",
+      "Developed as part of the Arduino Edge AI Hackathon 2026.",
+    ],
+    highlights: ["MobileNetV2", "Computer Vision", "Edge AI", "Arduino UNO Q", "Smart Agriculture"],
+  },
+  {
     art: "axiom",
     name: "AXIOM",
     category: "AI-Powered Web Application",
@@ -150,34 +178,6 @@ export const PROJECTS: {
       "Study Session Tracking",
       "Productivity Monitoring",
       "User-Friendly Interface",
-    ],
-  },
-  {
-    art: "crop",
-    name: "CropDoc AI",
-    category: "Artificial Intelligence | Edge AI | Computer Vision",
-    description: [
-      "CropDoc AI is an AI-powered smart agriculture solution designed to detect potato leaf diseases using computer vision and Edge AI technology.",
-      "The system uses MobileNetV2 to identify Early Blight, Late Blight, healthy leaves, and uncertain predictions. Integrated with Arduino UNO Q, it combines machine learning and embedded hardware to provide real-time disease classification with physical feedback through RGB LED indicators.",
-      "Developed as part of the Arduino Edge AI Hackathon 2026.",
-    ],
-    highlights: ["MobileNetV2", "Computer Vision", "Edge AI", "Arduino UNO Q", "Smart Agriculture"],
-  },
-  {
-    art: "memory",
-    name: "MemoryVault AI",
-    category: "AI-Powered Memory Care Platform",
-    description: [
-      "MemoryVault AI is an AI-powered memory care platform designed to help individuals preserve, organize, and reconnect with personal memories.",
-      "The platform provides an intelligent digital memory vault with AI-powered memory conversations, a Family Memory Vault, medicine and appointment reminders, and a caregiver dashboard.",
-      "Its goal is to combine artificial intelligence with personalized memory management to support individuals experiencing memory difficulties and strengthen family connections.",
-    ],
-    highlights: [
-      "AI Memory Chat",
-      "Family Memory Vault",
-      "Medicine & Appointment Reminders",
-      "Caregiver Dashboard",
-      "AI-Powered Memory Management",
     ],
   },
 ];
@@ -225,26 +225,50 @@ export const SERVICES = [
   },
 ] as const;
 
-export const HACKATHONS = [
+export const HACKATHONS: {
+  icon: "flag" | "campus" | "chip";
+  name: string;
+  note: string;
+  details: { label: string; value: string }[];
+  project: string | null;
+}[] = [
   {
     icon: "flag",
-    name: "Smart India Hackathon (SIH)",
-    note: "Hackathon participant",
-    project: null,
-  },
-  {
-    icon: "campus",
-    name: "Nexathon",
-    note: "Brainware University",
-    project: null,
+    name: "Smart India Hackathon 2026",
+    note: "Team Quantum Crew",
+    details: [
+      {
+        label: "Problem statement",
+        value:
+          "SIH26107 — AI-Powered Intelligent Assistant for Indian Standards and BIS Services for Industries and Consumers",
+      },
+      { label: "Theme", value: "Smart Automation" },
+      { label: "Category", value: "Software" },
+    ],
+    project: "A-NOVA — AI-Powered BIS Intelligence Assistant.",
   },
   {
     icon: "chip",
     name: "Arduino Edge AI Hackathon 2026",
     note: "Built on Arduino UNO Q",
+    details: [],
     project: "CropDoc AI — potato leaf disease detection with MobileNetV2 on Arduino UNO Q.",
   },
-] as const;
+  {
+    icon: "campus",
+    name: "Nexathon",
+    note: "Brainware University",
+    details: [],
+    project: null,
+  },
+];
+
+export const HERO_STATS = [
+  { value: "4", label: "Years coding in C++" },
+  { value: "4", label: "Featured projects" },
+  { value: "3", label: "Hackathons" },
+  { value: "2029", label: "Graduating" },
+];
 
 export const JOURNEY = [
   "Started exploring programming and C++.",

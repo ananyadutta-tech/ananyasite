@@ -1,10 +1,21 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Brain, Code, Cpu, Database, Download, Pause, Play, Sparkles } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Brain,
+  Code,
+  Cpu,
+  Download,
+  GraduationCap,
+  Pause,
+  Play,
+  Terminal,
+} from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import portrait from "@/assets/ananya-dutta-portrait.jpeg.asset.json";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
-import { LINKS, ROLES, TYPED_PHRASES } from "./site-data";
+import { HERO_STATS, LINKS, ROLES, TYPED_PHRASES } from "./site-data";
 
 const FIRST_PHRASE = TYPED_PHRASES[0] ?? "";
 
@@ -81,12 +92,13 @@ const PARTICLES = [
 ];
 
 const FLOATING = [
-  { Icon: Brain, className: "left-0 top-[12%]", delay: "0s" },
-  { Icon: Code, className: "right-0 top-[20%]", delay: "1.4s" },
-  { Icon: Cpu, className: "right-[4%] bottom-[14%]", delay: "2.6s" },
-  { Icon: Database, className: "left-[6%] bottom-[30%]", delay: "0.8s" },
-  { Icon: Sparkles, className: "left-[44%] -top-3", delay: "2s" },
+  { Icon: Brain, className: "left-[2%] top-[14%]", delay: "0s" },
+  { Icon: Code, className: "left-[46%] -top-4", delay: "1.4s" },
+  { Icon: Cpu, className: "left-[-2%] top-[52%]", delay: "2.6s" },
 ];
+
+const socialClass =
+  "glass grid size-12 place-items-center rounded-full text-muted-foreground transition-colors hover:border-primary/60 hover:text-foreground";
 
 export function Hero() {
   return (
@@ -119,17 +131,22 @@ export function Hero() {
       <div className="relative mx-auto max-w-7xl px-5 lg:px-10">
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-8">
           <div className="min-w-0">
-            <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-muted-foreground uppercase">
-              <span className="size-2 shrink-0 bg-primary" aria-hidden />
+            <p className="glass inline-flex items-center gap-2.5 rounded-full py-1.5 pr-4 pl-3 text-xs font-semibold tracking-[0.16em] uppercase">
+              <span className="relative grid size-2.5 shrink-0 place-items-center" aria-hidden>
+                <span className="absolute size-full animate-ping rounded-full bg-brand-cyan/70" />
+                <span className="size-2 rounded-full bg-brand-cyan" />
+              </span>
               Aspiring AI Engineer
             </p>
             <div className="mt-5">
               <TypedLine />
             </div>
-            <ul className="mt-5 flex flex-wrap gap-x-3 gap-y-1 text-sm font-medium text-foreground">
-              {ROLES.map((role, i) => (
-                <li key={role} className="flex items-center gap-3">
-                  {i > 0 ? <span aria-hidden className="text-primary">|</span> : null}
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {ROLES.map((role) => (
+                <li
+                  key={role}
+                  className="rounded-full border border-primary/40 bg-primary/10 px-3.5 py-1.5 text-xs font-semibold tracking-wide"
+                >
                   {role}
                 </li>
               ))}
@@ -154,24 +171,19 @@ export function Hero() {
                 <Download /> Download Resume
               </Button>
             </div>
-            <div className="mt-7 flex items-center gap-3">
-              <a
-                href={LINKS.github}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub"
-                className="glass grid size-11 place-items-center rounded-full text-muted-foreground transition-colors hover:border-primary/60 hover:text-foreground"
-              >
+            <div className="mt-6 flex items-center gap-3">
+              <a href={LINKS.github} target="_blank" rel="noreferrer" aria-label="GitHub" className={socialClass}>
                 <GithubIcon className="size-5" />
               </a>
-              <a
-                href={LINKS.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
-                className="glass grid size-11 place-items-center rounded-full text-muted-foreground transition-colors hover:border-primary/60 hover:text-foreground"
-              >
+              <a href={LINKS.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className={socialClass}>
                 <LinkedinIcon className="size-5" />
+              </a>
+              <span aria-hidden className="h-px w-10 bg-border" />
+              <a
+                href="#about"
+                className="flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-muted-foreground uppercase transition-colors hover:text-foreground"
+              >
+                Scroll <ArrowDown className="size-4 animate-bounce" />
               </a>
             </div>
           </div>
@@ -181,6 +193,14 @@ export function Hero() {
               <div
                 aria-hidden
                 className="absolute -inset-6 rounded-full bg-primary/25 blur-3xl"
+              />
+              <div
+                aria-hidden
+                className="spin-reverse absolute -inset-[5%] rounded-full border border-dashed border-primary/40"
+              />
+              <div
+                aria-hidden
+                className="absolute -inset-[11%] rounded-full border border-border"
               />
               <div className="absolute inset-0 overflow-hidden rounded-full p-[3px]">
                 <div
@@ -221,6 +241,28 @@ export function Hero() {
                 </span>
               ))}
 
+              <div className="glass float-slow absolute top-[10%] -right-1 flex items-center gap-3 rounded-2xl py-2.5 pr-4 pl-2.5 sm:right-[-4%]">
+                <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-gradient-brand">
+                  <GraduationCap className="size-4" />
+                </span>
+                <span className="text-left leading-tight">
+                  <span className="block text-sm font-semibold">B.Tech CSE (AIML)</span>
+                  <span className="block text-xs text-muted-foreground">Brainware University</span>
+                </span>
+              </div>
+              <div
+                className="glass float-slow absolute right-0 bottom-[9%] flex items-center gap-3 rounded-2xl py-2.5 pr-4 pl-2.5 sm:right-[-2%]"
+                style={{ animationDelay: "1.8s" }}
+              >
+                <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-accent text-brand-cyan">
+                  <Terminal className="size-4" />
+                </span>
+                <span className="text-left leading-tight">
+                  <span className="block text-sm font-semibold">4 Years</span>
+                  <span className="block text-xs text-muted-foreground">Coding in C++</span>
+                </span>
+              </div>
+
               <a
                 href="#contact"
                 className="absolute -bottom-3 -left-1 grid size-24 place-items-center rounded-full bg-gradient-brand text-center text-[0.68rem] leading-tight font-bold tracking-[0.12em] uppercase shadow-(--shadow-glow) transition-transform hover:scale-105 sm:size-28 sm:text-xs"
@@ -232,6 +274,22 @@ export function Hero() {
             </div>
           </div>
         </div>
+
+        <dl className="glass mt-14 grid grid-cols-2 overflow-hidden rounded-3xl lg:mt-12 lg:grid-cols-4">
+          {HERO_STATS.map((stat) => (
+            <div
+              key={stat.label}
+              className="flex flex-col-reverse gap-1 border-border p-5 not-last:border-b odd:border-r sm:p-6 lg:border-b-0 lg:not-last:border-r"
+            >
+              <dt className="text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+                {stat.label}
+              </dt>
+              <dd className="font-display text-4xl tracking-wide sm:text-5xl">
+                <span className="text-gradient">{stat.value}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
 
         <h1 className="mt-10 lg:mt-8">
           <span className="block text-sm font-semibold tracking-[0.2em] text-muted-foreground uppercase">
