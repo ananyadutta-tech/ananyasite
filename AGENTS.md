@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- The portfolio is one page (`src/routes/index.tsx`) made of section components in `src/components/portfolio/`; all copy lives in `site-data.ts` there, so text changes stay in one file.
+- Contact form submissions go through `src/lib/contact.functions.ts` (store first, then notify the owner); validation is shared from `src/lib/contact.schema.ts`.
