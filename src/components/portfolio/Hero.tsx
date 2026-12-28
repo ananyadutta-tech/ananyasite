@@ -11,9 +11,9 @@ import {
   Play,
   Terminal,
 } from "lucide-react";
-import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import portrait from "@/assets/ananya-dutta-portrait.jpeg.asset.json";
+import resume from "@/assets/ananya-dutta-resume.pdf.asset.json";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
 import { HERO_STATS, LINKS, ROLES, TYPED_PHRASES } from "./site-data";
 
@@ -163,12 +163,10 @@ export function Hero() {
                   Explore My Work <ArrowUpRight />
                 </a>
               </Button>
-              <Button
-                variant="glass"
-                size="pill"
-                onClick={() => toast("My resume will be available here soon.")}
-              >
-                <Download /> Download Resume
+              <Button asChild variant="glass" size="pill">
+                <a href={resume.url} download="Ananya-Dutta-Resume.pdf">
+                  <Download /> Download Resume
+                </a>
               </Button>
             </div>
             <div className="mt-6 flex items-center gap-3">
